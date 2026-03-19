@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 24 100% 97%;
+    --foreground: 208 53% 30%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 205 60% 18%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 205 60% 18%;
+
+    --primary: 209 57% 44%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 26 100% 64%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 30% 96%;
+    --muted-foreground: 205 20% 46%;
+
+    --accent: 198 100% 87%;
+    --accent-foreground: 200 80% 25%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 210 25% 90%;
+    --input: 210 25% 90%;
+    --ring: 200 80% 35%;
+
+    --radius: 0.75rem;
+
+    /* Custom tokens */
+    --nuno-blue: 209 57% 44%;
+    --nuno-blue-dark: 205 60% 18%;
+    --nuno-blue-light: 198 100% 87%;
+    --nuno-orange: 26 100% 64%;
+    --nuno-orange-light: 24 100% 94%;
+    --nuno-warm-bg: 24 100% 97%;
+    --nuno-sky: 200 70% 55%;
+
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Plus Jakarta Sans', sans-serif;
+
+    --shadow-soft: 0 4px 20px -4px hsl(200 80% 35% / 0.1);
+    --shadow-card: 0 8px 30px -8px hsl(200 80% 35% / 0.12);
+    --shadow-elevated: 0 20px 60px -15px hsl(200 80% 35% / 0.15);
+  }
+
+  .dark {
+    --background: 205 60% 8%;
+    --foreground: 210 30% 96%;
+    --card: 205 50% 12%;
+    --card-foreground: 210 30% 96%;
+    --popover: 205 50% 12%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 200 70% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 90% 55%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 205 30% 18%;
+    --muted-foreground: 210 15% 65%;
+    --accent: 205 40% 20%;
+    --accent-foreground: 200 60% 80%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 205 30% 20%;
+    --input: 205 30% 20%;
+    --ring: 200 70% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply px-4 py-16 md:px-8 md:py-24 lg:px-16 lg:py-32;
+  }
+
+  .container-narrow {
+    @apply max-w-6xl mx-auto;
+  }
+
+  .container-wide {
+    @apply max-w-7xl mx-auto;
+  }
+
+  .gradient-blue {
+    background: linear-gradient(135deg, hsl(var(--nuno-blue)) 0%, hsl(var(--nuno-sky)) 100%);
+  }
+
+  .gradient-orange {
+    background: linear-gradient(135deg, hsl(var(--nuno-orange)) 0%, hsl(30 100% 65%) 100%);
+  }
+
+  .gradient-warm {
+    background: linear-gradient(180deg, hsl(var(--nuno-warm-bg)) 0%, hsl(var(--nuno-blue-light)) 100%);
+  }
+
+  .text-gradient-blue {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--nuno-blue)) 0%, hsl(var(--nuno-blue-dark)) 100%);
+  }
+
+  .card-premium {
+    @apply bg-card rounded-2xl border border-border/50;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-premium:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-4px);
+  }
+
+  .btn-primary-nuno {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-sm tracking-wide transition-all duration-300;
+    background: linear-gradient(135deg, hsl(var(--nuno-orange)) 0%, hsl(30 100% 60%) 100%);
+    color: hsl(0 0% 100%);
+    box-shadow: 0 4px 15px -3px hsl(var(--nuno-orange) / 0.4);
+  }
+
+  .btn-primary-nuno:hover {
+    box-shadow: 0 6px 25px -3px hsl(var(--nuno-orange) / 0.5);
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary-nuno {
+    @apply inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full font-semibold text-sm tracking-wide transition-all duration-300 border-2;
+    border-color: hsl(0 0% 100% / 0.6);
+    color: hsl(0 0% 100%);
+    backdrop-filter: blur(4px);
+    background: hsl(0 0% 100% / 0.1);
+  }
+
+  .btn-secondary-nuno:hover {
+    background: hsl(0 0% 100% / 0.2);
+    border-color: hsl(0 0% 100%);
+  }
+
+  .puzzle-decoration {
+    @apply absolute opacity-10 pointer-events-none;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+    opacity: 0;
+  }
+
+  .animation-delay-100 { animation-delay: 0.1s; }
+  .animation-delay-200 { animation-delay: 0.2s; }
+  .animation-delay-300 { animation-delay: 0.3s; }
+  .animation-delay-400 { animation-delay: 0.4s; }
+  .animation-delay-500 { animation-delay: 0.5s; }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
